@@ -1,0 +1,10 @@
+## Interface: 16001
+## Title: Storytale Heights
+## Notes: Ground heights for Storytale's conversation camera: it steps back when the NPC stands higher or lower than you. Data only.
+## Notes-frFR: Altitudes du sol pour la caméra de conversation de Storytale : elle recule quand le PNJ est plus haut ou plus bas que vous. Données seules.
+## Author: Nearyn
+## Version: 1.0.0
+## X-License: All Rights Reserved
+
+Geo_Azeroth.lua
+Geo_Kalimdor.lua
