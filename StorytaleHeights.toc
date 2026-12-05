@@ -8,3 +8,4 @@
 
 Geo_Azeroth.lua
 Geo_Kalimdor.lua
+Places_Storytale.lua
