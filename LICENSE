@@ -4,4 +4,8 @@ Copyright (c) 2026 Nearyn. All rights reserved.
 No part of this addon may be copied, modified, redistributed or reused, in whole or in part,
 without the prior written permission of the author.
 
+Places_Storytale.lua holds NPC places noted in game by the author for Storytale, not taken
+from any database: it is covered by this notice like the rest of the addon.
+
+The names of the game's characters and places are the property of Blizzard Entertainment.
 World of Warcraft is a trademark of Blizzard Entertainment.
