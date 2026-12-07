@@ -14,7 +14,10 @@ if type(places) ~= "table" then print("aucun releve dans les sauvegardes") os.ex
 
 -- Meme calcul que dans le jeu : HeightCam.lua charge avec le strict necessaire.
 DWE = {}
-CreateFrame = function() return { SetScript = function() end, RegisterEvent = function() end } end
+-- (cadre factice : toute methode appelee ne fait rien)
+local Stub
+Stub = function() return setmetatable({}, { __index = function() return function() return Stub() end end }) end
+CreateFrame = Stub
 DialogueWheelE_NpcPlaces = places
 dofile(camPath)
 
