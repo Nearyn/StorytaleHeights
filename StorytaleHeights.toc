@@ -1,5 +1,6 @@
 ## Interface: 16001
-## Title: Storytale Heights
+## Title: Storytale: |cffff9a2eHeights|r
+## IconTexture: Interface\Icons\INV_Misc_Gear_01
 ## Notes: Ground heights for Storytale's conversation camera: it steps back when the NPC stands higher or lower than you. Data only.
 ## Notes-frFR: Altitudes du sol pour la caméra de conversation de Storytale : elle recule quand le PNJ est plus haut ou plus bas que vous. Données seules.
 ## Author: Nearyn
