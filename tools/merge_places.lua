@@ -35,16 +35,35 @@ local added = 0
 for key, e in pairs(places) do
     local id, map = key:match("^(%d+):(%d+)$")
     id, map = tonumber(id), tonumber(map)
-    local x, y, how = DWE.NpcPlaceEstimate(id, map)
-    if x then
+    -- Plusieurs PNJ sous le meme numero (gardes, emissaires...) : les releves sont regroupes par
+    -- lieu (place du joueur a moins de GROUP metres), une place par groupe (Nearyn 08/12).
+    local GROUP = 25
+    local groups = {}
+    for _, r in ipairs(e.r or {}) do
+        local g
+        for _, q in ipairs(groups) do
+            if (r.x - q.x) ^ 2 + (r.y - q.y) ^ 2 <= GROUP * GROUP then g = q break end
+        end
+        if not g then g = { x = r.x, y = r.y, n = 0 }; groups[#groups + 1] = g end
+        g.x, g.y, g.n = (g.x * g.n + r.x) / (g.n + 1), (g.y * g.n + r.y) / (g.n + 1), g.n + 1
+    end
+    local found, hows = {}, {}
+    for _, g in ipairs(groups) do
+        local x, y, how = DWE.NpcPlaceEstimate(id, map, g.x, g.y)
+        if x then found[#found + 1] = string.format("%d %.1f %.1f", map, x, y); hows[how] = true end
+    end
+    if #found > 0 then
         local parts = {}
         for m, a, b in (known[id] or ""):gmatch("(%d+) (%-?[%d%.]+) (%-?[%d%.]+)") do
             if tonumber(m) ~= map then parts[#parts + 1] = m .. " " .. a .. " " .. b end
         end
-        parts[#parts + 1] = string.format("%d %.1f %.1f", map, x, y)
+        for _, f in ipairs(found) do parts[#parts + 1] = f end
         if not known[id] then added = added + 1 end
         known[id] = table.concat(parts, " ")
-        names[id] = string.format("%s (%d releve(s), %s)", tostring(e.n or "?"), #e.r, how)
+        local hl = {}
+        for h in pairs(hows) do hl[#hl + 1] = h end
+        table.sort(hl)
+        names[id] = string.format("%s (%d releve(s), %d place(s), %s)", tostring(e.n or "?"), #e.r, #found, table.concat(hl, "/"))
     end
 end
 local ids = {}
